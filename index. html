@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MS AI</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f2f6ff;color:#172554}
+header{background:#1769e0;color:white;padding:18px 20px;font-size:22px;font-weight:700}
+main{max-width:720px;margin:34px auto;padding:20px}
+.panel{background:white;border-radius:22px;padding:28px 20px;box-shadow:0 8px 28px #193b7218;text-align:center}
+.logo{width:76px;height:76px;border-radius:22px;background:#1769e0;color:white;display:grid;place-items:center;font-size:27px;font-weight:bold;margin:0 auto 18px}
+h1{margin:10px 0;color:#1455b5}p{color:#667085;line-height:1.6}
+form{display:flex;gap:10px;margin-top:30px}
+input{flex:1;min-width:0;padding:17px;border:1px solid #b8c7df;border-radius:15px;font-size:16px}
+button{border:0;background:#1769e0;color:white;padding:0 22px;border-radius:15px;font-size:16px;font-weight:bold}
+#reply{margin-top:22px;text-align:left;background:#f6f8fc;border-radius:14px;padding:16px;min-height:50px;color:#344054}
+small{display:block;margin-top:22px;color:#98a2b3}
+@media(max-width:480px){main{margin:18px auto;padding:12px}.panel{padding:24px 16px}form{flex-direction:column}button{padding:16px}}
+</style>
+</head>
+<body>
+<header>MS AI</header>
+<main><section class="panel">
+<div class="logo">MS</div>
+<h1>Hello! I'm MS AI</h1>
+<p>Your AI Assistant. Ask me anything!</p>
+<form id="askForm">
+<input id="question" placeholder="Ask anything..." required>
+<button type="submit">Ask</button>
+</form>
+<div id="reply" aria-live="polite">AI connection is not connected yet. The website design is ready; a secure AI service must be connected before it can answer questions.</div>
+<small>Created by Monirul Hoque</small>
+</section></main>
+<script>
+document.getElementById('askForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ const q=document.getElementById('question').value.trim();
+ if(q) document.getElementById('reply').textContent='Your question: '+q+' — AI connection is not connected yet.';
+});
+</script>
+</body></html>
